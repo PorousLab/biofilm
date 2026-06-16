@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure 3 — interactive 3D (biofilm morphology &amp; particle retention)</title>
+<script type="module"
+  src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+<style>
+  :root{--bg:#16202a;--panel:#1d2a36;--ink:#dfe7ee;--mut:#9fb0bd;--line:#33424f;}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+            font-family:system-ui,Segoe UI,Roboto,sans-serif;line-height:1.5}
+  header{padding:16px 20px 6px;max-width:1500px;margin:0 auto}
+  header h1{font-size:1.12rem;margin:0 0 2px;font-weight:650}
+  .authors{font-size:.84rem;color:var(--mut);margin:0 0 10px}
+  .intro{font-size:.88rem;max-width:98ch;margin:0 0 10px}
+  .cap-quote{font-size:.82rem;color:var(--mut);max-width:98ch;margin:0 0 10px;
+             border-left:3px solid var(--line);padding-left:10px}
+  .bar{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;
+       font-size:.8rem;padding:8px 0;border-top:1px solid var(--line);
+       border-bottom:1px solid var(--line);margin-bottom:6px}
+  .legend span.sw{display:inline-block;width:11px;height:11px;border-radius:50%;
+                  margin-right:6px;vertical-align:middle}
+  .legend span.ax{display:inline-block;width:14px;height:3px;margin-right:6px;
+                  vertical-align:middle;border-radius:2px}
+  .legend b{font-weight:600}
+  label.link{cursor:pointer;user-select:none}
+  .caveat{font-size:.78rem;color:var(--mut);max-width:112ch;margin:8px 0 0}
+  main{max-width:1500px;margin:0 auto;padding:14px 20px 28px;
+       display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        overflow:hidden;display:flex;flex-direction:column}
+  .card .title{padding:11px 13px 9px;font-size:.86rem;border-bottom:1px solid var(--line)}
+  .card .title b{font-size:.92rem}
+  .card .title .mech{color:var(--mut);display:block;margin-top:3px}
+  .card .title .cnt{color:#7fd99a;font-size:.76rem}
+  .viewport{position:relative;height:400px;background:#101820}
+  model-viewer{width:100%;height:100%;background:#101820;--poster-color:transparent}
+  .reset{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.5);
+       border:1px solid var(--line);color:var(--ink);border-radius:7px;
+       padding:5px 10px;font-size:.76rem;cursor:pointer;z-index:2}
+  .hot{background:rgba(0,0,0,.62);border:1px solid var(--line);color:#fff;
+       border-radius:6px;padding:1px 6px;font-size:.7rem;white-space:nowrap;
+       transform:translate(-50%,-130%)}
+  .overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+           text-align:center;padding:18px;font-size:.84rem;color:var(--mut);pointer-events:none}
+  .overlay.err{color:var(--ink)}
+  .overlay .box{background:rgba(0,0,0,.55);border-radius:10px;padding:13px 16px;max-width:42ch}
+  .overlay.err .box{border:1px solid #b0484a;background:rgba(60,8,8,.6)}
+  .overlay code{background:rgba(255,255,255,.13);padding:1px 5px;border-radius:4px}
+  footer{max-width:1500px;margin:0 auto;padding:4px 20px 28px;font-size:.78rem;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+  <h1>Figure 3 — biofilm morphology and particle retention across developmental stages (interactive 3D)</h1>
+  <p class="authors">Samari-Kermani, Schijven, de Vries &amp; Raoof · Utrecht University ·
+     <i>Water Research</i> (WR110845) — “From Roughness to Occlusion: Extending Colloid Filtration
+     Theory with Image-Informed Biofilm Corrections for Predictive Sand Filtration”.</p>
+  <p class="intro">Confocal reconstructions of a microfluidic pore network at successive biofilm
+     developmental stages. Each stage engages a different particle-retention mechanism (η₁/η₂/η₃ in
+     the extended colloid-filtration framework). Rotate each volume to see where particles sit in
+     depth relative to the 3-D biofilm matrix and the grains — not as a flat 2-D overlap.</p>
+  <p class="cap-quote"><b>Original caption.</b> “Confocal images of biofilm morphologies and associated
+     retention mechanisms. (a) early- and late-stage biofilms; (b) mid-stage biofilm with locally
+     trapped particles; (c) late-stage biofilm with strained particles. Red colour shows the biofilm,
+     and light green colour shows the fluorescent particles.”</p>
+  <div class="bar">
+    <span class="legend"><span class="sw" style="background:#c81e1e"></span><b>Biofilm</b> matrix</span>
+    <span class="legend"><span class="sw" style="background:#aaaaaa"></span><b>Grains</b> / pore framework</span>
+    <span class="legend"><span class="sw" style="background:#28d23c"></span><b>Particles</b></span>
+    <span class="legend" title="baked-in reference frame">
+      <span class="ax" style="background:#ffb000"></span>x
+      <span class="ax" style="background:#00c8dc"></span>y
+      <span class="ax" style="background:#ff50c8"></span>z&nbsp;(depth) ·
+      <span class="ax" style="background:#ebebeb"></span>50&nbsp;µm bar</span>
+    <label class="link"><input type="checkbox" id="linkRot"> Link rotation</label>
+  </div>
+  <p class="caveat">Confocal volume, voxel size 0.62 × 0.62 × 0.5 µm (≈ 317 × 317 × 60–70 µm slab),
+     Nikon ECLIPSE Ti CLSM. <b>Particle markers are schematic spheres at detected centroids, enlarged
+     for visibility</b> — rendered at 14 µm (~9×) in (a, c) and 20 µm (~13×) in (b); true microsphere
+     diameter 1.5 µm — <b>not to scale</b>. <b>Grains (grey)</b> are a manual-segmentation +
+     interpolation reconstruction of the pore framework — approximate spatial context, not a thresholded
+     measurement. A baked-in axis triad and 50 µm bar give an in-scene spatial reference (z = optical
+     depth). Default view is oblique; drag to orbit (tilt limited so the thin slab is never fully
+     edge-on), scroll to zoom, right-drag to pan.</p>
+</header>
+
+<main>
+  <!-- Panel a -->
+  <div class="card">
+    <div class="title"><b>(a) Early- and late-stage biofilm</b>
+      <span class="mech">η₁ — surface-roughness–enhanced retention: the early-stage biofilm traps
+        particles in grain-scale crevices with the pore space barely altered; later-stage biofilm is
+        shown for contrast.</span>
+      <span class="cnt">8 particle markers</span></div>
+    <div class="viewport">
+      <model-viewer id="mv-a" src="figure3a.glb" loading="lazy" data-orbit="25deg 64deg auto"
+        alt="Early- and late-stage biofilm with grains and particles"
+        camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.0"
+        camera-orbit="25deg 64deg auto" min-camera-orbit="auto 18deg auto"
+        max-camera-orbit="auto 82deg auto" interaction-prompt="auto" environment-image="neutral">
+        <button class="hot" slot="hotspot-z" data-position="-158.5 -158.5 17.3">z (depth)</button>
+        <button class="hot" slot="hotspot-s" data-position="-133.5 -158.5 -38.7">50 µm</button>
+      </model-viewer>
+      <button class="reset" data-mv="mv-a">Reset view</button>
+      <div class="overlay" id="ov-a"><div class="box">Loading 3D model…</div></div>
+    </div>
+  </div>
+
+  <!-- Panel b -->
+  <div class="card">
+    <div class="title"><b>(b) Mid-stage biofilm — locally trapped particles</b>
+      <span class="mech">η₂ — biofilm-matrix retention with preferential flow: particles held within the
+        porous matrix while voids still permit bypass. The two markers sit at optical depths
+        z ≈ 24.5 µm and 30.0 µm (Δ ≈ 5.5 µm) — retained at different depths, not a 2-D overlap.</span>
+      <span class="cnt">2 particle markers</span></div>
+    <div class="viewport">
+      <model-viewer id="mv-b" src="figure3b.glb" loading="lazy" data-orbit="35deg 56deg auto"
+        alt="Mid-stage biofilm with grains and two trapped particles at different depths"
+        camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.0"
+        camera-orbit="35deg 56deg auto" min-camera-orbit="auto 18deg auto"
+        max-camera-orbit="auto 82deg auto" interaction-prompt="auto" environment-image="neutral">
+        <button class="hot" slot="hotspot-z" data-position="-158.5 -158.5 19.6">z (depth)</button>
+        <button class="hot" slot="hotspot-s" data-position="-133.5 -158.5 -36.4">50 µm</button>
+      </model-viewer>
+      <button class="reset" data-mv="mv-b">Reset view</button>
+      <div class="overlay" id="ov-b"><div class="box">Loading 3D model…</div></div>
+    </div>
+  </div>
+
+  <!-- Panel c -->
+  <div class="card">
+    <div class="title"><b>(c) Late-stage biofilm — strained particles</b>
+      <span class="mech">η₃ — pore clogging and physical straining: constriction-driven, size-selective
+        capture as passages narrow; the view looks along the clogged constriction.</span>
+      <span class="cnt">9 particle markers</span></div>
+    <div class="viewport">
+      <model-viewer id="mv-c" src="figure3c.glb" loading="lazy" data-orbit="70deg 60deg auto"
+        alt="Late-stage biofilm with grains and strained particles"
+        camera-controls touch-action="pan-y" shadow-intensity="0.6" exposure="1.0"
+        camera-orbit="70deg 60deg auto" min-camera-orbit="auto 18deg auto"
+        max-camera-orbit="auto 82deg auto" interaction-prompt="auto" environment-image="neutral">
+        <button class="hot" slot="hotspot-z" data-position="-158.5 -158.5 14.5">z (depth)</button>
+        <button class="hot" slot="hotspot-s" data-position="-133.5 -158.5 -41.5">50 µm</button>
+      </model-viewer>
+      <button class="reset" data-mv="mv-c">Reset view</button>
+      <div class="overlay" id="ov-c"><div class="box">Loading 3D model…</div></div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  Interactive supplement to Figure 3. Data availability: raw confocal data and source meshes —
+  DOI <i>&lt;to be added — e.g. 4TU.ResearchData&gt;</i>.
+</footer>
+
+<script>
+  const viewers = ['a', 'b', 'c'].map(k => document.getElementById('mv-' + k));
+
+  // Reset view: restore the panel's mechanism-revealing default orbit.
+  document.querySelectorAll('.reset').forEach(btn => {
+    const mv = document.getElementById(btn.dataset.mv);
+    btn.addEventListener('click', () => { mv.cameraOrbit = mv.dataset.orbit; });
+  });
+
+  // Load / error overlay per viewer.
+  viewers.forEach(mv => {
+    const ov = document.getElementById('ov-' + mv.id.slice(-1));
+    const showError = () => {
+      if (mv.loaded) { ov.style.display = 'none'; return; }
+      ov.classList.add('err');
+      ov.querySelector('.box').innerHTML =
+        '⚠ The 3-D model did not load.<br>If you opened this page by double-clicking the file, the ' +
+        'browser blocked the local <code>' + mv.getAttribute('src') + '</code>. Fix: run ' +
+        '<code>python -m http.server</code> in this folder and open the <code>http://localhost</code> ' +
+        'URL — or open the self-contained <b>figure3_offline.html</b> instead.';
+    };
+    mv.addEventListener('load', () => { ov.style.display = 'none'; });
+    mv.addEventListener('error', showError);
+    setTimeout(showError, 12000);
+  });
+
+  // Link rotation across panels (orientation only; each keeps its own zoom). Valid because all
+  // three GLBs share the same z = optical-depth axis convention (asserted at build time).
+  let syncing = false;
+  viewers.forEach(src => {
+    src.addEventListener('camera-change', (e) => {
+      if (!document.getElementById('linkRot').checked || syncing) return;
+      if (!e.detail || e.detail.source !== 'user-interaction') return;
+      try {
+        syncing = true;
+        const o = src.getCameraOrbit();
+        viewers.forEach(v => {
+          if (v === src) return;
+          const r = v.getCameraOrbit().radius;     // preserve each viewer's own zoom
+          v.cameraOrbit = `${o.theta}rad ${o.phi}rad ${r}m`;
+        });
+      } finally {
+        requestAnimationFrame(() => { syncing = false; });
+      }
+    });
+  });
+</script>
+</body>
+</html>
