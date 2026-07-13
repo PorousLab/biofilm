@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Figure 3 — interactive 3D (biofilm morphology &amp; particle retention)</title>
+<title>Figure 3: interactive 3D (biofilm morphology &amp; particle retention)</title>
 <script type="module"
   src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
 <style>
@@ -53,14 +53,14 @@
 </head>
 <body>
 <header>
-  <h1>Figure 3 — biofilm morphology and particle retention across developmental stages (interactive 3D)</h1>
+  <h1>Figure 3: biofilm morphology and particle retention across developmental stages (interactive 3D)</h1>
   <p class="authors">Samari-Kermani, Schijven, de Vries &amp; Raoof · Utrecht University ·
-     <i>Water Research</i> (WR110845) — “From Roughness to Occlusion: Extending Colloid Filtration
+     <i>Water Research</i> (WR110845). “From Roughness to Occlusion: Extending Colloid Filtration
      Theory with Image-Informed Biofilm Corrections for Predictive Sand Filtration”.</p>
   <p class="intro">Confocal reconstructions of a microfluidic pore network at successive biofilm
      developmental stages. Each stage engages a different particle-retention mechanism (η₁/η₂/η₃ in
      the extended colloid-filtration framework). Rotate each volume to see where particles sit in
-     depth relative to the 3-D biofilm matrix and the grains — not as a flat 2-D overlap.</p>
+     depth within the 3-D biofilm matrix and the grains, which a flat 2-D overlap cannot show.</p>
   <p class="cap-quote"><b>Original caption.</b> “Confocal images of biofilm morphologies and associated
      retention mechanisms. (a) early- and late-stage biofilms; (b) mid-stage biofilm with locally
      trapped particles; (c) late-stage biofilm with strained particles. Red colour shows the biofilm,
@@ -78,9 +78,9 @@
   </div>
   <p class="caveat">Confocal volume, voxel size 0.62 × 0.62 × 0.5 µm (≈ 317 × 317 × 60–70 µm slab),
      Nikon ECLIPSE Ti CLSM. <b>Particle markers are schematic spheres at detected centroids, enlarged
-     for visibility</b> — rendered at 14 µm (~9×) in (a, c) and 20 µm (~13×) in (b); true microsphere
-     diameter 1.5 µm — <b>not to scale</b>. <b>Grains (grey)</b> are a manual-segmentation +
-     interpolation reconstruction of the pore framework — approximate spatial context, not a thresholded
+     for visibility</b>: rendered at 14 µm (~9×) in (a, c) and 20 µm (~13×) in (b); true microsphere
+     diameter 1.5 µm, so they are <b>not to scale</b>. <b>Grains (grey)</b> are a manual-segmentation and
+     interpolation reconstruction of the pore framework, giving approximate spatial context rather than a thresholded
      measurement. A baked-in axis triad and 50 µm bar give an in-scene spatial reference (z = optical
      depth). Default view is oblique; drag to orbit (tilt limited so the thin slab is never fully
      edge-on), scroll to zoom, right-drag to pan.</p>
@@ -90,7 +90,7 @@
   <!-- Panel a -->
   <div class="card">
     <div class="title"><b>(a) Early- and late-stage biofilm</b>
-      <span class="mech">η₁ — surface-roughness–enhanced retention: the early-stage biofilm traps
+      <span class="mech">η₁, surface-roughness-enhanced retention: the early-stage biofilm traps
         particles in grain-scale crevices with the pore space barely altered; later-stage biofilm is
         shown for contrast.</span>
       <span class="cnt">8 particle markers</span></div>
@@ -110,10 +110,10 @@
 
   <!-- Panel b -->
   <div class="card">
-    <div class="title"><b>(b) Mid-stage biofilm — locally trapped particles</b>
-      <span class="mech">η₂ — biofilm-matrix retention with preferential flow: particles held within the
+    <div class="title"><b>(b) Mid-stage biofilm with locally trapped particles</b>
+      <span class="mech">η₂, biofilm-matrix retention with preferential flow: particles held within the
         porous matrix while voids still permit bypass. The two markers sit at optical depths
-        z ≈ 24.5 µm and 30.0 µm (Δ ≈ 5.5 µm) — retained at different depths, not a 2-D overlap.</span>
+        z ≈ 24.5 µm and 30.0 µm (Δ ≈ 5.5 µm), retained at different depths rather than overlapping in a 2-D projection.</span>
       <span class="cnt">2 particle markers</span></div>
     <div class="viewport">
       <model-viewer id="mv-b" src="figure3b.glb" loading="lazy" data-orbit="35deg 56deg auto"
@@ -131,8 +131,8 @@
 
   <!-- Panel c -->
   <div class="card">
-    <div class="title"><b>(c) Late-stage biofilm — strained particles</b>
-      <span class="mech">η₃ — pore clogging and physical straining: constriction-driven, size-selective
+    <div class="title"><b>(c) Late-stage biofilm with strained particles</b>
+      <span class="mech">η₃, pore clogging and physical straining: constriction-driven, size-selective
         capture as passages narrow; the view looks along the clogged constriction.</span>
       <span class="cnt">9 particle markers</span></div>
     <div class="viewport">
@@ -151,8 +151,8 @@
 </main>
 
 <footer>
-  Interactive supplement to Figure 3. Data availability: raw confocal data and source meshes —
-  DOI <i>&lt;to be added — e.g. 4TU.ResearchData&gt;</i>.
+  Interactive supplement to Figure 3. Data availability: raw confocal data and source meshes at
+  DOI <i>&lt;to be added, e.g. 4TU.ResearchData&gt;</i>.
 </footer>
 
 <script>
@@ -174,7 +174,7 @@
         '⚠ The 3-D model did not load.<br>If you opened this page by double-clicking the file, the ' +
         'browser blocked the local <code>' + mv.getAttribute('src') + '</code>. Fix: run ' +
         '<code>python -m http.server</code> in this folder and open the <code>http://localhost</code> ' +
-        'URL — or open the self-contained <b>figure3_offline.html</b> instead.';
+        'URL, or open the self-contained <b>figure3_offline.html</b> instead.';
     };
     mv.addEventListener('load', () => { ov.style.display = 'none'; });
     mv.addEventListener('error', showError);
